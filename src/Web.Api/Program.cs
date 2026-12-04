@@ -44,5 +44,7 @@ app.UseHttpsRedirection();
 app.MapCreateCustomer();
 app.MapCreateAccount();
 app.MapGetBalance();
+app.MapDeposit();
+app.MapWithdraw();
 
 app.Run();

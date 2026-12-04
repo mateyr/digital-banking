@@ -1,6 +1,7 @@
 using Domain.Errors;
 
 using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.EntityFrameworkCore;
 
 namespace Web.Api;
 
@@ -13,6 +14,7 @@ internal sealed class GlobalExceptionHandler(IProblemDetailsService problemDetai
         {
             NotFoundException => StatusCodes.Status404NotFound,
             BusinessException => StatusCodes.Status400BadRequest,
+            DbUpdateConcurrencyException => StatusCodes.Status409Conflict,
             BadHttpRequestException badRequest => badRequest.StatusCode,
             _ => null
         };
