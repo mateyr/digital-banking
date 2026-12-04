@@ -30,6 +30,8 @@ builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
+app.Services.MigrateDatabase();
+
 app.UseExceptionHandler();
 
 // Configure the HTTP request pipeline.
