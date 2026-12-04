@@ -16,5 +16,6 @@ internal sealed class CreateAccount : IEndpoint
             return TypedResults.Created((string?)null, response);
         })
         .WithTags("Accounts")
+        .ProducesProblem(StatusCodes.Status400BadRequest)
         .ProducesProblem(StatusCodes.Status404NotFound);
 }

@@ -62,6 +62,14 @@ public class AccountTests
     }
 
     [Fact]
+    public void Deposit_AboveMaxAmount_ThrowsAndKeepsBalance()
+    {
+        Assert.Throws<InvalidAmountException>(() => _account.Deposit(Account.MaxAmount + 1));
+
+        Assert.Equal(100, _account.Balance);
+    }
+
+    [Fact]
     public void DepositAndWithdraw_WithMoreThanTwoDecimals_ThrowAndKeepBalance()
     {
         Assert.Throws<InvalidAmountException>(() => _account.Deposit(0.015m));

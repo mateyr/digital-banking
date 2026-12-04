@@ -14,7 +14,7 @@ public sealed record CreateAccountCommand : ICommand<CreateAccountResponse>, IVa
 {
     public required Guid CustomerId { get; init; }
 
-    [Range(0, double.MaxValue, ErrorMessage = "The initial balance cannot be negative.")]
+    [Range(0, (double)Account.MaxAmount, ErrorMessage = "The initial balance must be between {1} and {2}.")]
     public required decimal InitialBalance { get; init; }
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
@@ -42,19 +42,11 @@ internal sealed class CreateAccountHandler(
             throw new NotFoundException("The customer was not found.");
         }
 
-        string accountNumber;
-
-        do
-        {
-            accountNumber = accountNumberGenerator.Generate();
-        }
-        while (await context.Accounts.AnyAsync(a => a.AccountNumber == accountNumber, cancellationToken));
-
         var account = new Account
         {
             Id = Guid.CreateVersion7(),
             CustomerId = command.CustomerId,
-            AccountNumber = accountNumber,
+            AccountNumber = await GetAvailableAccountNumber(cancellationToken),
             Balance = command.InitialBalance
         };
 
@@ -63,5 +55,21 @@ internal sealed class CreateAccountHandler(
         await context.SaveChangesAsync(cancellationToken);
 
         return new CreateAccountResponse(account.AccountNumber);
+    }
+
+    private async Task<string> GetAvailableAccountNumber(CancellationToken cancellationToken)
+    {
+        // There are only 10,000 account numbers per day.
+        for (int attempt = 0; attempt < 10_000; attempt++)
+        {
+            string accountNumber = accountNumberGenerator.Generate();
+
+            if (!await context.Accounts.AnyAsync(a => a.AccountNumber == accountNumber, cancellationToken))
+            {
+                return accountNumber;
+            }
+        }
+
+        throw new AccountLimitReachedException();
     }
 }

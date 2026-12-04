@@ -4,6 +4,8 @@ namespace Domain.Accounts;
 
 public sealed class Account
 {
+    public const decimal MaxAmount = 1_000_000;
+
     public Guid Id { get; set; }
     public Guid CustomerId { get; set; }
     public required string AccountNumber { get; set; }
@@ -37,6 +39,11 @@ public sealed class Account
         if (amount <= 0)
         {
             throw new InvalidAmountException("The amount must be greater than zero.");
+        }
+
+        if (amount > MaxAmount)
+        {
+            throw new InvalidAmountException($"The amount cannot exceed {MaxAmount}.");
         }
 
         if (decimal.Round(amount, 2) != amount)
