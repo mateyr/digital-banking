@@ -7,6 +7,7 @@ using Infrastructure;
 using Scalar.AspNetCore;
 
 using Web.Api;
+using Web.Api.Endpoints.Accounts;
 using Web.Api.Endpoints.Customers;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -41,5 +42,6 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.MapCreateCustomer();
+app.MapCreateAccount();
 
 app.Run();
