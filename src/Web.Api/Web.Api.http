@@ -1,0 +1,18 @@
+@Web.Api_HostAddress = http://localhost:5062
+
+GET {{Web.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+POST {{Web.Api_HostAddress}}/customers
+Content-Type: application/json
+
+{
+  "fullName": "Ana López",
+  "dateOfBirth": "1995-04-10",
+  "gender": "Female",
+  "monthlyIncome": 1500.50
+}
+
+###
