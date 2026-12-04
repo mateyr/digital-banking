@@ -3,9 +3,9 @@ using Application.Customers;
 
 namespace Web.Api.Endpoints.Customers;
 
-internal static class CreateCustomer
+internal sealed class CreateCustomer : IEndpoint
 {
-    public static void MapCreateCustomer(this IEndpointRouteBuilder app) =>
+    public void MapEndpoint(IEndpointRouteBuilder app) =>
         app.MapPost("customers", async (
             CreateCustomerCommand command,
             ICommandHandler<CreateCustomerCommand, CreateCustomerResponse> handler,

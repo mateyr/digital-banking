@@ -3,9 +3,9 @@ using Application.Accounts;
 
 namespace Web.Api.Endpoints.Accounts;
 
-internal static class GetTransactions
+internal sealed class GetTransactions : IEndpoint
 {
-    public static void MapGetTransactions(this IEndpointRouteBuilder app) =>
+    public void MapEndpoint(IEndpointRouteBuilder app) =>
         app.MapGet("accounts/{accountNumber}/transactions", async (
             string accountNumber,
             IQueryHandler<GetTransactionsQuery, List<TransactionResponse>> handler,

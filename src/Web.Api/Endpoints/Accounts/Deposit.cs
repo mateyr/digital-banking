@@ -11,9 +11,9 @@ public sealed record DepositRequest
     public required decimal Amount { get; init; }
 }
 
-internal static class Deposit
+internal sealed class Deposit : IEndpoint
 {
-    public static void MapDeposit(this IEndpointRouteBuilder app) =>
+    public void MapEndpoint(IEndpointRouteBuilder app) =>
         app.MapPost("accounts/{accountNumber}/deposits", async (
             string accountNumber,
             DepositRequest request,

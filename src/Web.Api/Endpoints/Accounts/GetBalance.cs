@@ -3,9 +3,9 @@ using Application.Accounts;
 
 namespace Web.Api.Endpoints.Accounts;
 
-internal static class GetBalance
+internal sealed class GetBalance : IEndpoint
 {
-    public static void MapGetBalance(this IEndpointRouteBuilder app) =>
+    public void MapEndpoint(IEndpointRouteBuilder app) =>
         app.MapGet("accounts/{accountNumber}/balance", async (
             string accountNumber,
             IQueryHandler<GetBalanceQuery, GetBalanceResponse> handler,

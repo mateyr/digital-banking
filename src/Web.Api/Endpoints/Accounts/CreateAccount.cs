@@ -3,9 +3,9 @@ using Application.Accounts;
 
 namespace Web.Api.Endpoints.Accounts;
 
-internal static class CreateAccount
+internal sealed class CreateAccount : IEndpoint
 {
-    public static void MapCreateAccount(this IEndpointRouteBuilder app) =>
+    public void MapEndpoint(IEndpointRouteBuilder app) =>
         app.MapPost("accounts", async (
             CreateAccountCommand command,
             ICommandHandler<CreateAccountCommand, CreateAccountResponse> handler,

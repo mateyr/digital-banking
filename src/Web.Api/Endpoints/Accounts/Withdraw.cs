@@ -11,9 +11,9 @@ public sealed record WithdrawRequest
     public required decimal Amount { get; init; }
 }
 
-internal static class Withdraw
+internal sealed class Withdraw : IEndpoint
 {
-    public static void MapWithdraw(this IEndpointRouteBuilder app) =>
+    public void MapEndpoint(IEndpointRouteBuilder app) =>
         app.MapPost("accounts/{accountNumber}/withdrawals", async (
             string accountNumber,
             WithdrawRequest request,
