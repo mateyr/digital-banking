@@ -10,12 +10,21 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Application.Accounts;
 
-public sealed record CreateAccountCommand : ICommand<CreateAccountResponse>
+public sealed record CreateAccountCommand : ICommand<CreateAccountResponse>, IValidatableObject
 {
     public required Guid CustomerId { get; init; }
 
     [Range(0, double.MaxValue, ErrorMessage = "The initial balance cannot be negative.")]
     public required decimal InitialBalance { get; init; }
+
+    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+    {
+        if (decimal.Round(InitialBalance, 2) != InitialBalance)
+        {
+            yield return new ValidationResult(
+                "The initial balance cannot have more than two decimal places.", [nameof(InitialBalance)]);
+        }
+    }
 }
 
 public sealed record CreateAccountResponse(string AccountNumber);

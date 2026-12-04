@@ -49,4 +49,13 @@ public class AccountTests
 
         Assert.Equal(100, _account.Balance);
     }
+
+    [Fact]
+    public void DepositAndWithdraw_WithMoreThanTwoDecimals_ThrowAndKeepBalance()
+    {
+        Assert.Throws<InvalidAmountException>(() => _account.Deposit(0.015m));
+        Assert.Throws<InvalidAmountException>(() => _account.Withdraw(0.015m));
+
+        Assert.Equal(100, _account.Balance);
+    }
 }

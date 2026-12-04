@@ -11,6 +11,8 @@ public sealed class Account
 
     public Transaction Deposit(decimal amount)
     {
+        ValidateAmount(amount);
+
         Balance += amount;
 
         return CreateTransaction(TransactionType.Deposit, amount);
@@ -18,6 +20,8 @@ public sealed class Account
 
     public Transaction Withdraw(decimal amount)
     {
+        ValidateAmount(amount);
+
         if (amount > Balance)
         {
             throw new InsufficientFundsException();
@@ -26,6 +30,14 @@ public sealed class Account
         Balance -= amount;
 
         return CreateTransaction(TransactionType.Withdrawal, amount);
+    }
+
+    private static void ValidateAmount(decimal amount)
+    {
+        if (decimal.Round(amount, 2) != amount)
+        {
+            throw new InvalidAmountException("The amount cannot have more than two decimal places.");
+        }
     }
 
     private Transaction CreateTransaction(TransactionType type, decimal amount) => new()
