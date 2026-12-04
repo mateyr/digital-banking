@@ -12,6 +12,7 @@ public static class DependencyInjection
     {
         services.AddScoped<ICommandHandler<CreateCustomerCommand, CreateCustomerResponse>, CreateCustomerHandler>();
         services.AddScoped<ICommandHandler<CreateAccountCommand, CreateAccountResponse>, CreateAccountHandler>();
+        services.AddScoped<IQueryHandler<GetBalanceQuery, GetBalanceResponse>, GetBalanceHandler>();
 
         services.AddSingleton<AccountNumberGenerator>();
 

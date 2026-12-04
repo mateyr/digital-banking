@@ -43,5 +43,6 @@ app.UseHttpsRedirection();
 
 app.MapCreateCustomer();
 app.MapCreateAccount();
+app.MapGetBalance();
 
 app.Run();
