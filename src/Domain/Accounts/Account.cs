@@ -34,6 +34,11 @@ public sealed class Account
 
     private static void ValidateAmount(decimal amount)
     {
+        if (amount <= 0)
+        {
+            throw new InvalidAmountException("The amount must be greater than zero.");
+        }
+
         if (decimal.Round(amount, 2) != amount)
         {
             throw new InvalidAmountException("The amount cannot have more than two decimal places.");

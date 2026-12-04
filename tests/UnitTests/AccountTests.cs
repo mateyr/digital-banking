@@ -50,6 +50,17 @@ public class AccountTests
         Assert.Equal(100, _account.Balance);
     }
 
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-500)]
+    public void DepositAndWithdraw_WithZeroOrNegativeAmount_ThrowAndKeepBalance(int amount)
+    {
+        Assert.Throws<InvalidAmountException>(() => _account.Deposit(amount));
+        Assert.Throws<InvalidAmountException>(() => _account.Withdraw(amount));
+
+        Assert.Equal(100, _account.Balance);
+    }
+
     [Fact]
     public void DepositAndWithdraw_WithMoreThanTwoDecimals_ThrowAndKeepBalance()
     {
