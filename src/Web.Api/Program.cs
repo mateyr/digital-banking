@@ -46,5 +46,6 @@ app.MapCreateAccount();
 app.MapGetBalance();
 app.MapDeposit();
 app.MapWithdraw();
+app.MapGetTransactions();
 
 app.Run();
